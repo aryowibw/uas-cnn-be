@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     # Format gambar yang diizinkan
     ALLOWED_IMAGE_TYPES: str = "image/jpeg,image/png,image/jpg"
 
+    # Dummy_Model
+    USE_DUMMY_MODEL: bool = False
+
     class Config:
         # Membaca konfigurasi dari file .env
         env_file = ".env"

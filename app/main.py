@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.image_utils import preprocess_image
-from app.model_loader import CLASS_NAMES, model
+from app.model_loader import CLASS_NAMES, predict_with_model
 
 
 # Membuat instance aplikasi FastAPI
@@ -63,7 +63,7 @@ async def predict(file: UploadFile = File(...)):
     image_array = preprocess_image(file_bytes)
 
     # Melakukan prediksi menggunakan model CNN
-    prediction = model.predict(image_array)
+    prediction = predict_with_model(image_array)
 
     # Mengambil index class dengan nilai probabilitas tertinggi
     predicted_index = int(np.argmax(prediction[0]))

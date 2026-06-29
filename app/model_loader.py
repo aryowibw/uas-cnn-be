@@ -1,6 +1,6 @@
-import tensorflow as tf
-
 from app.config import settings
+from app.services.dummy_predictor import DummyPredictor
+from app.services.tflite_predictor import TFLitePredictor
 
 
 # Membaca daftar class dari file .env
@@ -10,5 +10,13 @@ CLASS_NAMES = [
 ]
 
 
-# Load model CNN satu kali saat aplikasi pertama kali dijalankan
-model = tf.keras.models.load_model(settings.MODEL_PATH)
+# Memilih predictor berdasarkan konfigurasi .env
+if settings.USE_DUMMY_MODEL:
+    predictor = DummyPredictor(CLASS_NAMES)
+else:
+    predictor = TFLitePredictor(settings.MODEL_PATH)
+
+
+def predict_with_model(image_array):
+    # Menjalankan prediksi melalui predictor aktif
+    return predictor.predict(image_array)
