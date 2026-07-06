@@ -71,6 +71,26 @@ async def predict(file: UploadFile = File(...)):
     # Mengambil nilai confidence tertinggi
     confidence = float(np.max(prediction[0]))
 
+    # ==========================
+    # DEBUG INFORMATION
+    # ==========================
+    print("Prediction shape :", prediction.shape)
+    print("Predicted index  :", predicted_index)
+    print("Model outputs    :", len(prediction[0]))
+    print("Class names      :", len(CLASS_NAMES))
+
+    # Validasi agar tidak terjadi IndexError
+    if predicted_index >= len(CLASS_NAMES):
+        raise HTTPException(
+            status_code=500,
+            detail={
+                "message": "Model output does not match class_names.json",
+                "predicted_index": predicted_index,
+                "model_output_count": len(prediction[0]),
+                "class_names_count": len(CLASS_NAMES),
+            },
+        )
+
     # Mengambil label berdasarkan index prediksi
     label = CLASS_NAMES[predicted_index]
 
