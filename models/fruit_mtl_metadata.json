@@ -1,0 +1,81 @@
+{
+    "class_names": [
+        "fresh_apple",
+        "fresh_banana",
+        "fresh_grape",
+        "fresh_guava",
+        "fresh_jujube",
+        "fresh_mango",
+        "fresh_orange",
+        "fresh_pomegranate",
+        "fresh_strawberry",
+        "rotten_apple",
+        "rotten_banana",
+        "rotten_grape",
+        "rotten_guava",
+        "rotten_jujube",
+        "rotten_mango",
+        "rotten_orange",
+        "rotten_pomegranate",
+        "rotten_strawberry"
+    ],
+    "condition_names": [
+        "fresh",
+        "rotten"
+    ],
+    "fruit_names": [
+        "apple",
+        "banana",
+        "grape",
+        "guava",
+        "jujube",
+        "mango",
+        "orange",
+        "pomegranate",
+        "strawberry"
+    ],
+    "class_to_condition_id": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 1,
+        "10": 1,
+        "11": 1,
+        "12": 1,
+        "13": 1,
+        "14": 1,
+        "15": 1,
+        "16": 1,
+        "17": 1
+    },
+    "class_to_fruit_id": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 0,
+        "10": 1,
+        "11": 2,
+        "12": 3,
+        "13": 4,
+        "14": 5,
+        "15": 6,
+        "16": 7,
+        "17": 8
+    },
+    "image_size": [
+        160,
+        160
+    ]
+}
